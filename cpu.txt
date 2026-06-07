@@ -1,0 +1,65 @@
+1. The Three Types of Schedulers
+An operating system actually uses up to three different types of schedulers, depending on where the process is in its lifecycle.
+
+Long-Term Scheduler (Job Scheduler): Decides which programs are admitted into the system's "ready queue" from the hard drive. It controls the degree of multiprogramming (how many processes are in memory at once).
+
+Short-Term Scheduler (CPU Scheduler): The star of the show. It looks at all the processes currently sitting in RAM (the ready queue) and decides which one gets to use the CPU right now. It executes many times per second.
+
+Medium-Term Scheduler: Sometimes RAM gets too full. This scheduler temporarily removes a process from RAM and swaps it back to the hard drive (called "swapping") to free up space, bringing it back later when things calm down.
+
+2. The Golden Rule: Preemptive vs. Non-Preemptive
+Every scheduling algorithm falls into one of these two categories:
+
+Non-Preemptive: Once a process gets the CPU, it holds onto it until it finishes its task or voluntarily yields (like waiting for a file to download). The scheduler cannot interrupt it.
+
+Preemptive: The scheduler is ruthless. It can forcefully pause a running process right in the middle of its execution to give the CPU to a more important or urgent process. Modern operating systems (Windows, macOS, Linux) rely heavily on preemptive scheduling.
+
+3. The Core Scheduling Algorithms
+Here are the most famous algorithms operating systems use to make decisions.
+
+First-Come, First-Served (FCFS): The simplest approach. Whoever arrives first gets the CPU.
+
+The Catch: The "Convoy Effect." If a massive 10-second task arrives just before a tiny 1-millisecond task, the tiny task has to wait the full 10 seconds.
+
+Shortest Job First (SJF): The scheduler looks at all waiting processes and picks the one that needs the least amount of time to finish.
+
+The Catch: "Starvation." If short tasks keep arriving, a long task might wait forever and never get executed.
+
+Round Robin (RR): The fairest approach. Every process gets a small, fixed slice of time (e.g., 10 milliseconds) called a Time Quantum. If it doesn't finish in that time, it is paused and sent to the back of the line.
+
+Priority Scheduling: Every process is assigned a priority number. The CPU always jumps to the highest-priority process. (This can be preemptive or non-preemptive).
+
+
+
+
+
+The Main Paradigm: Greedy Algorithms
+A Greedy Algorithm is a problem-solving approach that makes the locally optimal choice at each step, hoping that these local choices will lead to a global optimum.
+
+In simple terms: It does whatever looks best right now, without worrying about the future or second-guessing the past.
+
+Here is how our specific schedulers fit into the Greedy category:
+
+Shortest Job First (SJF): This is the ultimate greedy algorithm. Every time the CPU is free, the algorithm looks at the queue and greedily grabs the absolute shortest task available. It doesn't care if a long task has been waiting for hours (which causes the "starvation" problem). It just wants to minimize the wait time for the current moment.
+
+Priority Scheduling: This is greedy based on rank. The scheduler greedily assigns the CPU to the task with the highest priority number, completely ignoring lower-priority tasks until the VIPs are cleared out.
+
+First-Come, First-Served (FCFS): This can be viewed as greedy based on timestamps. It greedily picks the task with the oldest arrival time. (Structurally, it is also just a strict FIFO — First-In, First-Out queue).
+
+Returning to our restaurant kitchen analogy: A greedy chef doesn't plan out a cohesive 5-course meal. They just look at the ticket board, see a 2-minute order for soup, and immediately make it to get it out of the way, even if a 45-minute steak order came in first.
+
+The Exception: Round Robin
+Round Robin (RR) breaks the greedy mold. It does not try to mathematically optimize for the lowest overall wait time or turnaround time. Instead, it falls under the category of a Heuristic or Fair-Share / Time-Slicing Algorithm.
+
+Round Robin isn't trying to "win" a math metric; it is designed for a specific human-centric goal: Responsiveness.
+
+It trades raw mathematical efficiency (CPU throughput) for fairness.
+
+By forcing the CPU to switch contexts every few milliseconds, it guarantees that no process ever starves, and every application feels like it is responding instantly to the user, even if it actually takes slightly longer for the tasks to finish completely.
+
+
+
+Why Not Dynamic Programming?
+You might wonder why schedulers don't use more advanced techniques like Dynamic Programming or Divide and Conquer, which calculate multiple future paths to find the absolute perfect sequence.
+
+The answer is overhead. The CPU Scheduler runs thousands of times every single second. It has to make a decision in microseconds. If the scheduler spent too much time calculating the absolute perfect order of execution, it would waste valuable CPU cycles just thinking about what to do, rather than actually executing the tasks! Greedy algorithms are preferred because they are incredibly fast and computationally cheap.
